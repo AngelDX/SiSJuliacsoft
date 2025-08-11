@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+/*Para taiwlwin 3 con wireui*/
+@import '../../vendor/wireui/wireui/ts/global.css';
+@source '../../vendor/wireui/wireui';
+
+/*Para el diseño de las tablas */
+.th-class {
+  @apply px-4 py-3 first:rounded-tl-lg first:rounded-bl-lg last:rounded-tr-lg last:rounded-br-lg
+}
+
+.td-class {
+  @apply px-4 py-3 text-gray-900 bg-gray-200 first:rounded-tl-lg first:rounded-bl-lg last:rounded-tr-lg last:rounded-br-lg
+}
+
+.tr-class {
+  @apply flex flex-col mb-4
+}
+@media (max-width:600px) {
+    /* Cada fila de la tabla se convierte en una tarjeta */
+    .responsive-table tr {
+        display: block; /* Hace que cada fila se comporte como un bloque */
+        margin-bottom: 1rem; /* Espacio entre las "tarjetas" */
+        border: 1px solid #4a5568; /* border-gray-200 */
+        border-radius: 0.5rem; /* rounded-lg */
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-md */
+        padding: 1rem; /* p-4 */
+        background-color: #4a5568; /* bg-white */
+    }
+
+    /* Oculta los encabezados de la tabla en móvil */
+    .responsive-table th {
+        display: none;
+    }
+
+    /* Cada celda se convierte en un bloque dentro de la tarjeta */
+    .responsive-table td {
+        display: flex; /* Para poner la etiqueta y el valor en la misma línea */
+        justify-content: space-between; /* Espacio entre etiqueta y valor */
+        padding: 0 0.5rem 0rem 0.5rem; /* padding vertical */
+        border-radius: 0.5rem;
+        border-bottom: 1px solid #4a5568; /* border-gray-100 */
+    }
+
+    /* Elimina el borde inferior de la última celda en cada tarjeta */
+    .responsive-table tr td:last-child {
+        border-bottom: none;
+    }
+
+    /* Estilo para las etiquetas de los datos en móvil */
+    .responsive-table td::before {
+        content: attr(data-label); /* Usa el atributo data-label como contenido */
+        font-weight: bold;
+        color: #4a5568; /* gray-700 */
+        margin-right: 1rem;
+    }
+}
