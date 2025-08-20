@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class PlateDetectRest extends Controller{
 
-     public function store(Request $request){
+    public function store(Request $request){
 
         $plate=Plate::create($request->all());
         $vehicle=Vehicle::where('placa',$request->input('number'))->first();

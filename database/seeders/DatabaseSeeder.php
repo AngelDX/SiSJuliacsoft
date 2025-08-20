@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(VehicleSeeder::class);
+        $this->call(CompanySeeder::class);
+        $this->call(LocationSeeder::class);
     }
 }
